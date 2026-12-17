@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strconv"
 	"strings"
@@ -44,6 +45,12 @@ func NewFileStore(path string) (PasswordStore, error) {
 	directory := filepath.Dir(trimmed)
 	if err := os.MkdirAll(directory, 0o700); err != nil {
 		return nil, fmt.Errorf("failed to create storage directory: %w", err)
+	}
+	// MkdirAll does not tighten permissions of a pre-existing directory.
+	if runtime.GOOS != "windows" {
+		if err := os.Chmod(directory, 0o700); err != nil {
+			return nil, fmt.Errorf("failed to set storage directory permissions: %w", err)
+		}
 	}
 
 	if err := ensureFileInitialised(trimmed); err != nil {
@@ -126,6 +133,13 @@ func (s *FileStore) List() ([]StoredPassword, error) {
 
 func ensureFileInitialised(path string) error {
 	if _, err := os.Stat(path); err == nil {
+		// Tighten permissions of a pre-existing store file: it contains
+		// plain-text passwords and must not be group/world readable.
+		if runtime.GOOS != "windows" {
+			if err := os.Chmod(path, 0o600); err != nil {
+				return fmt.Errorf("failed to set storage file permissions: %w", err)
+			}
+		}
 		return nil
 	} else if !errors.Is(err, os.ErrNotExist) {
 		return fmt.Errorf("failed to access storage file: %w", err)
