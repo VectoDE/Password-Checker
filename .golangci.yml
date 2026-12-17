@@ -1,0 +1,17 @@
+run:
+  timeout: 5m
+linters:
+  enable:
+    - govet
+    - staticcheck
+    - errcheck
+    - ineffassign
+    - gosec
+    - bodyclose
+    - noctx
+issues:
+  exclude-rules:
+    # SHA-1 is required by the HIBP k-anonymity protocol, not used for
+    # password storage.
+    - linters: [gosec]
+      text: "G401|G505"
