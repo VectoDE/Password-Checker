@@ -16,7 +16,7 @@ Password Checker is a production-ready Go CLI that validates password strength, 
 
 ### Prerequisites
 
-- Go **1.21** or newer.
+- Go **1.23** or newer.
 
 ### Installation
 
@@ -120,6 +120,25 @@ internal/password/      # Password policy and generator
 internal/pwned/         # HIBP API client
 internal/version/       # Application version metadata
 ```
+
+## Security notes
+
+- Prefer piping the password via stdin over `--password`: command-line
+  arguments can be visible in shell history and process listings.
+- Saved passwords are stored **locally in plain text** in a JSON file
+  (directory `0700`, file `0600` on Unix). This is a convenience store, not
+  an encrypted vault — do not use it as your only password manager, and
+  protect backups of the file accordingly.
+- Breach checks use the Have I Been Pwned k-anonymity model: only the first
+  five characters of the SHA-1 hash are sent, over HTTPS.
+- See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
+
+## Changelog and automation
+
+Changes are tracked in [CHANGELOG.md](CHANGELOG.md) using Semantic
+Versioning. CI/CD, linting, security scanning and the automated release
+process (cross-platform binaries + checksums) are documented in
+[docs/automation.md](docs/automation.md).
 
 ## License
 
