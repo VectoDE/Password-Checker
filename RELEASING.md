@@ -8,8 +8,7 @@ Password-Checker nutzt [Semantic Versioning](https://semver.org/lang/de/)
 - `CHANGELOG.md` sammelt aktuell Fixes unter `[Unreleased]`
   (u. a. HIBP-HTTPS-Härtung); das nächste Release und der zugehörige Tag
   sind als Owner-Schritt offen (siehe offenes Owner-Issue im Repo).
-- Es gibt noch kein `.github/workflows/`-Verzeichnis: Die Muse GitHub
-  App kann aktuell keine Workflows schreiben (HTTP 403, fehlende
+- Es gibt noch kein `.github/workflows/`-Verzeichnis: Die verwendete GitHub-App kann aktuell keine Workflows schreiben (HTTP 403, fehlende
   Workflows-Berechtigung).
 
 ## Welche Nummer steigt?
