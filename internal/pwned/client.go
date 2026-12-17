@@ -7,7 +7,9 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
+	"net/url"
 	"strings"
 	"time"
 )
@@ -32,7 +34,10 @@ func NewClient(baseURL, userAgent string, timeout time.Duration) (*Client, error
 		return nil, errors.New("userAgent cannot be empty")
 	}
 
-	trimmedBase := strings.TrimRight(baseURL, "/")
+	trimmedBase := strings.TrimRight(strings.TrimSpace(baseURL), "/")
+	if err := validateBaseURL(trimmedBase); err != nil {
+		return nil, err
+	}
 
 	return &Client{
 		baseURL: trimmedBase,
@@ -80,17 +85,17 @@ func (c *Client) IsBreached(ctx context.Context, password string) (bool, error) 
 		return false, fmt.Errorf("unexpected hibp response: %s", resp.Status)
 	}
 
-	body, err := io.ReadAll(resp.Body)
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxResponseBytes+1))
 	if err != nil {
 		return false, fmt.Errorf("failed to read hibp response: %w", err)
 	}
+	if int64(len(body)) > maxResponseBytes {
+		return false, fmt.Errorf("hibp response exceeds %d bytes", maxResponseBytes)
+	}
 
-	lines := strings.Split(string(body), "\n")
-	for _, line := range lines {
-		if line == "" {
-			continue
-		}
-		if strings.HasPrefix(line, suffix) {
+	for _, line := range strings.Split(string(body), "\n") {
+		candidate, _, _ := strings.Cut(strings.TrimSpace(line), ":")
+		if strings.EqualFold(candidate, suffix) {
 			return true, nil
 		}
 	}
@@ -101,4 +106,44 @@ func (c *Client) IsBreached(ctx context.Context, password string) (bool, error) 
 // Name returns the human-friendly identifier of the breach provider.
 func (c *Client) Name() string {
 	return c.name
+}
+
+// maxResponseBytes bounds the HIBP range response (including padding) so a
+// malicious or broken endpoint cannot exhaust memory. It is a variable so
+// tests can lower it.
+var maxResponseBytes int64 = 8 << 20
+
+// validateBaseURL requires HTTPS so the hash prefix is never sent in plain
+// text. Plain HTTP is only allowed for loopback endpoints (local testing).
+// URLs with credentials, query strings or fragments are rejected.
+func validateBaseURL(raw string) error {
+	parsed, err := url.Parse(raw)
+	if err != nil {
+		return fmt.Errorf("invalid baseURL: %w", err)
+	}
+	if parsed.Host == "" {
+		return errors.New("baseURL must contain a host")
+	}
+	if parsed.User != nil || parsed.RawQuery != "" || parsed.Fragment != "" {
+		return errors.New("baseURL must not contain credentials, query or fragment")
+	}
+	switch parsed.Scheme {
+	case "https":
+		return nil
+	case "http":
+		if isLoopbackHost(parsed.Hostname()) {
+			return nil
+		}
+		return errors.New("baseURL must use https (http is only allowed for loopback)")
+	default:
+		return fmt.Errorf("baseURL scheme %q is not allowed, use https", parsed.Scheme)
+	}
+}
+
+func isLoopbackHost(host string) bool {
+	if strings.EqualFold(host, "localhost") {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
 }
