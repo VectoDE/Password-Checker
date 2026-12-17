@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes are documented here. Format:
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning:
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Changed
+- Minimum Go version raised from 1.21 (end of life) to 1.23; no third-party
+  dependencies are used.
+- Release builds can inject the version via `-ldflags -X`.
+
+### Added
+- Governance baseline (SECURITY, CONTRIBUTING, Code of Conduct), issue/PR
+  templates, `.editorconfig`, golangci-lint configuration, Dependabot
+  (Go modules + GitHub Actions) and documented CI/CD, security-scanning and
+  release automation (`docs/automation.md`).
+- README security notes (stdin over `--password`, plain-text local store).
+
+## [1.0.0]
+
+### Added
+- Initial release: strength evaluation, HIBP breach check with offline
+  dataset aggregation, secure generator, local password store, interactive
+  CLI (German) and JSON output.
