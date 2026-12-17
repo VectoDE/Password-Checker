@@ -3,6 +3,7 @@ package password
 import (
 	"errors"
 	"unicode"
+	"unicode/utf8"
 )
 
 // Strength represents the qualitative strength of a password.
@@ -55,7 +56,7 @@ func NewEvaluator(policy Policy) (*Evaluator, error) {
 func (e *Evaluator) Evaluate(password string) (Strength, []Finding) {
 	findings := make([]Finding, 0, 4)
 
-	length := len(password)
+	length := utf8.RuneCountInString(password)
 	if length < e.policy.MinLength {
 		findings = append(findings, Finding{
 			Code:        "length.minimum",
