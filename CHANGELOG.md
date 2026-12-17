@@ -6,6 +6,14 @@ All notable changes are documented here. Format:
 
 ## [Unreleased]
 
+### Fixed
+- HIBP base URL must now use HTTPS (loopback HTTP only for local testing);
+  URLs with credentials/query/fragment are rejected, responses are size
+  bounded and suffix matching is exact.
+- Pre-existing password store file/directory permissions are tightened to
+  0600/0700 on startup.
+- Password length is measured in runes instead of bytes.
+
 ### Changed
 - Minimum Go version raised from 1.21 (end of life) to 1.23; no third-party
   dependencies are used.
