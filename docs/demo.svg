@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="681" viewBox="0 0 760 681" role="img" aria-label="Interaktive Sitzung des Password-Checker-CLI">
+  <rect width="760" height="681" rx="10" fill="#0d1117"/>
+  <rect width="760" height="36" rx="10" fill="#161b22"/>
+  <rect y="26" width="760" height="10" fill="#161b22"/>
+  <circle cx="20" cy="18" r="6" fill="#f85149"/>
+  <circle cx="40" cy="18" r="6" fill="#d29922"/>
+  <circle cx="60" cy="18" r="6" fill="#3fb950"/>
+  <text x="380" y="22" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', Menlo, monospace" font-size="12" fill="#8b949e">password-checker interactive</text>
+  <g font-family="Consolas, 'Cascadia Mono', Menlo, monospace" font-size="13.5">
+    <text x="16" y="56" fill="#58a6ff">=== Password Checker ===</text>
+    <text x="16" y="77" fill="#c9d1d9">1. Prüfe ein Passwort</text>
+    <text x="16" y="98" fill="#c9d1d9">2. Generiere ein Passwort</text>
+    <text x="16" y="119" fill="#c9d1d9">3. Passwort speichern</text>
+    <text x="16" y="140" fill="#c9d1d9">4. Gespeicherte Passwörter anzeigen</text>
+    <text x="16" y="161" fill="#c9d1d9">5. Beenden</text>
+    <text x="16" y="182" fill="#7ee787">Auswahl (1-5): 1</text>
+    <text x="16" y="203" fill="#7ee787">Passwort eingeben: Test123!</text>
+    <text x="16" y="224" fill="#d29922">Stärke: WEAK</text>
+    <text x="16" y="245" fill="#c9d1d9">Hinweise:</text>
+    <text x="16" y="266" fill="#f85149"> - [ERROR] password is shorter than the minimum required length</text>
+    <text x="16" y="287" fill="#d29922">Warnung: Dieses Passwort wurde in Datenlecks gefunden.</text>
+    <text x="16" y="308" fill="#7ee787">Passwort speichern? (j/n): n</text>
+    <text x="16" y="329" fill="#58a6ff">=== Password Checker ===</text>
+    <text x="16" y="350" fill="#c9d1d9">1. Prüfe ein Passwort</text>
+    <text x="16" y="371" fill="#c9d1d9">2. Generiere ein Passwort</text>
+    <text x="16" y="392" fill="#c9d1d9">3. Passwort speichern</text>
+    <text x="16" y="413" fill="#c9d1d9">4. Gespeicherte Passwörter anzeigen</text>
+    <text x="16" y="434" fill="#c9d1d9">5. Beenden</text>
+    <text x="16" y="455" fill="#7ee787">Auswahl (1-5): 4</text>
+    <text x="16" y="476" fill="#c9d1d9">Keine gespeicherten Passwörter vorhanden.</text>
+    <text x="16" y="497" fill="#58a6ff">=== Password Checker ===</text>
+    <text x="16" y="518" fill="#c9d1d9">1. Prüfe ein Passwort</text>
+    <text x="16" y="539" fill="#c9d1d9">2. Generiere ein Passwort</text>
+    <text x="16" y="560" fill="#c9d1d9">3. Passwort speichern</text>
+    <text x="16" y="581" fill="#c9d1d9">4. Gespeicherte Passwörter anzeigen</text>
+    <text x="16" y="602" fill="#c9d1d9">5. Beenden</text>
+    <text x="16" y="623" fill="#7ee787">Auswahl (1-5): 5</text>
+    <text x="16" y="644" fill="#3fb950">Auf Wiedersehen!</text>
+  </g>
+</svg>

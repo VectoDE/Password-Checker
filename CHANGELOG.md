@@ -25,6 +25,10 @@ All notable changes are documented here. Format:
   (Go modules + GitHub Actions) and documented CI/CD, security-scanning and
   release automation (`docs/automation.md`).
 - README security notes (stdin over `--password`, plain-text local store).
+- README mit Badges (CodeQL, Release, Lizenz, Go-Version), Demo-Aufnahme
+  (`docs/demo.svg`), Beispielausgaben für `check`, `generate`, `save` und
+  `list` sowie getesteten Installationswegen (`go install`, Release-Binary
+  mit Prüfsummen-Verifikation).
 
 ## [1.0.0]
 
